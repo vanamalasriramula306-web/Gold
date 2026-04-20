@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>My Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0e1117;--c1:#161b27;--c2:#1e2538;--c3:#252d42;
+  --bdr:#2e3a58;--blue:#3b82f6;--violet:#8b5cf6;--amber:#f59e0b;
+  --emerald:#10b981;--rose:#f43f5e;--sky:#0ea5e9;
+  --txt:#f1f5f9;--muted:#64748b;--font:'Nunito',sans-serif;
+}
+html,body{height:100%;overflow-x:hidden;}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);min-height:100vh;padding-bottom:70px;}
+.pg{display:none;animation:fadeIn .2s ease;}
+.pg.act{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--c1);border-top:1px solid var(--bdr);display:flex;z-index:1000;padding:4px 0 env(safe-area-inset-bottom);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:none;background:none;cursor:pointer;font-family:var(--font);font-size:10px;font-weight:700;color:var(--muted);transition:color .2s;}
+.nb i{font-size:24px;line-height:1;}
+.nb.act{color:var(--blue);}
+.hd{background:var(--c1);border-bottom:1px solid var(--bdr);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.hd h1{font-size:18px;font-weight:900;}
+.hd p{font-size:11px;color:var(--muted);margin-top:1px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:12px;font-family:var(--font);font-size:14px;font-weight:800;cursor:pointer;border:none;transition:.15s;white-space:nowrap;}
+.btn:active{opacity:.85;transform:scale(.97);}
+.blu{background:var(--blue);color:#fff;}
+.amb{background:var(--amber);color:#000;}
+.gho{background:var(--c2);color:var(--txt);border:1.5px solid var(--bdr);}
+.ros{background:var(--rose);color:#fff;}
+.ful{width:100%;padding:14px;font-size:15px;border-radius:14px;}
+.sm{padding:8px 14px;font-size:12px;border-radius:10px;}
+.inp{width:100%;background:var(--c2);border:1.5px solid var(--bdr);border-radius:12px;color:var(--txt);font-family:var(--font);font-size:15px;padding:13px 15px;outline:none;transition:border .2s;}
+.inp:focus{border-color:var(--blue);}
+.inp::placeholder{color:var(--muted);}
+textarea.inp{resize:vertical;line-height:1.7;min-height:130px;}
+select.inp{cursor:pointer;appearance:none;}
+.fg{margin-bottom:14px;}
+.lb{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 14px 0;}
+.stat{background:var(--c1);border:1.5px solid var(--bdr);border-radius:14px;padding:14px;text-align:center;}
+.stn{font-size:30px;font-weight:900;line-height:1;}
+.stl{font-size:11px;color:var(--muted);margin-top:3px;font-weight:700;}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;}
+.qa{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:16px;cursor:pointer;font-family:var(--font);font-size:13px;font-weight:800;color:var(--txt);border:none;transition:.2s;text-align:center;}
+.qa:active{transform:scale(.96);}
+.qa .qi{font-size:30px;}
+.q1{background:rgba(59,130,246,.1);border:1.5px solid rgba(59,130,246,.4);}
+.q2{background:rgba(139,92,246,.1);border:1.5px solid rgba(139,92,246,.4);}
+.q3{background:rgba(245,158,11,.1);border:1.5px solid rgba(245,158,11,.4);}
+.q4{background:rgba(16,185,129,.1);border:1.5px solid rgba(16,185,129,.4);}
+.nc{background:var(--c1);border:1.5px solid var(--bdr);border-radius:16px;padding:15px;margin-bottom:11px;cursor:pointer;transition:border .2s;}
+.nc.imp{border-color:var(--amber);}
+.nc:active{background:var(--c2);}
+.ncsu{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.ncti{font-size:16px;font-weight:900;margin-bottom:5px;line-height:1.3;}
+.ncbo{font-size:13px;color:var(--muted);line-height:1.7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.ncbo mark{background:rgba(245,158,11,.2);color:var(--amber);border-radius:3px;padding:0 2px;}
+.ncfo{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding-top:10px;border-top:1px solid var(--bdr);}
+.ncda{font-size:11px;color:var(--muted);font-weight:700;}
+.ncac{display:flex;gap:2px;}
+.ib{background:none;border:none;cursor:pointer;padding:6px;border-radius:8px;font-size:18px;transition:background .15s;}
+.ib:active{background:var(--c3);}
+.ipi{display:inline-flex;align-items:center;gap:3px;background:var(--amber);color:#000;font-size:10px;font-weight:900;padding:3px 9px;border-radius:20px;margin-bottom:7px;}
+.tag{display:inline-block;background:rgba(59,130,246,.15);color:var(--blue);font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;margin:2px;}
+.sbox{padding:12px 14px;}
+.sinp{width:100%;background:var(--c2);border:1.5px solid var(--bdr);border-radius:12px;color:var(--txt);font-family:var(--font);font-size:14px;padding:12px 14px 12px 40px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2.5' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;}
+.sinp:focus{border-color:var(--blue);}
+.frow{display:flex;gap:8px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none;}
+.frow::-webkit-scrollbar{display:none;}
+.fp{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid var(--bdr);background:var(--c2);color:var(--muted);font-family:var(--font);font-size:12px;font-weight:800;cursor:pointer;transition:.2s;}
+.fp.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:500;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(4px);}
+.ov.on{opacity:1;pointer-events:all;}
+.sh{position:fixed;bottom:0;left:0;right:0;background:var(--c1);border-radius:22px 22px 0 0;border-top:1px solid var(--bdr);z-index:501;padding:0 16px 40px;max-height:93vh;overflow-y:auto;transform:translateY(102%);transition:transform .32s cubic-bezier(.32,0,.67,0);}
+.sh.on{transform:translateY(0);transition:transform .36s cubic-bezier(.33,1,.68,1);}
+.shhd{width:40px;height:4px;background:var(--bdr);border-radius:2px;margin:12px auto 18px;}
+.shti{font-size:20px;font-weight:900;margin-bottom:18px;}
+.cwrap{display:flex;flex-direction:column;height:calc(100vh - 130px);}
+.cmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;}
+.msg{display:flex;gap:10px;align-items:flex-end;animation:fadeIn .2s ease;}
+.msg.me{flex-direction:row-reverse;}
+.av{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.av.ai{background:var(--violet);}
+.av.me{background:var(--blue);}
+.bub{max-width:80%;padding:11px 14px;font-size:14px;line-height:1.7;border-radius:16px;background:var(--c2);border:1px solid var(--bdr);}
+.msg.me .bub{background:var(--blue);border-color:var(--blue);color:#fff;border-radius:16px 16px 4px 16px;}
+.msg.ai .bub{border-radius:16px 16px 16px 4px;}
+.cbar{padding:10px 14px;border-top:1px solid var(--bdr);display:flex;gap:10px;background:var(--c1);}
+.ci{flex:1;background:var(--c2);border:1.5px solid var(--bdr);border-radius:12px;padding:12px 14px;color:var(--txt);font-family:var(--font);font-size:14px;outline:none;resize:none;max-height:100px;}
+.ci:focus{border-color:var(--blue);}
+.sb{width:46px;height:46px;background:var(--blue);border:none;border-radius:12px;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s;}
+.sb:active{background:#2563eb;}
+.td{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block;margin:0 2px;animation:bn 1.2s infinite;}
+.td:nth-child(2){animation-delay:.2s;}
+.td:nth-child(3){animation-delay:.4s;}
+@keyframes bn{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px;}
+.mcard{background:var(--c1);border:1.5px solid var(--bdr);border-radius:14px;overflow:hidden;}
+.mth{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+.mph{width:100%;aspect-ratio:16/9;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:30px;}
+.minf{padding:10px;}
+.mnm{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mty{font-size:10px;color:var(--muted);margin-top:2px;}
+.upz{margin:0 14px 14px;border:2px dashed var(--bdr);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;transition:.2s;}
+.upz:active{border-color:var(--blue);background:rgba(59,130,246,.05);}
+.upz .ui{font-size:36px;margin-bottom:8px;}
+.upz p{color:var(--muted);font-size:13px;font-weight:700;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;}
+.sc{padding:18px 14px;border-radius:16px;border:2px solid;cursor:pointer;transition:.2s;}
+.sc:active{transform:scale(.97);}
+.scn{font-size:15px;font-weight:900;margin-bottom:3px;}
+.scc{font-size:12px;opacity:.7;font-weight:700;}
+.cols{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.co{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:.2s;}
+.co.on{border-color:#fff;transform:scale(1.2);}
+.ew{padding:14px;}
+.qc{background:var(--c1);border:1.5px solid var(--bdr);border-radius:16px;padding:18px;margin-bottom:12px;}
+.qn{font-size:10px;font-weight:900;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.qt{font-size:16px;font-weight:800;margin-bottom:16px;line-height:1.5;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.op{padding:13px 15px;border-radius:12px;border:1.5px solid var(--bdr);background:var(--c2);color:var(--txt);font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;text-align:left;transition:.15s;width:100%;}
+.op:active:not(:disabled){background:rgba(59,130,246,.15);border-color:var(--blue);}
+.op.sel{background:rgba(59,130,246,.15);border-color:var(--blue);}
+.op.ok{border-color:var(--emerald);background:rgba(16,185,129,.12);color:var(--emerald);}
+.op.bad{border-color:var(--rose);background:rgba(244,63,94,.12);color:var(--rose);}
+.op:disabled{cursor:default;}
+.pbar{height:5px;background:var(--c2);border-radius:3px;margin-bottom:14px;}
+.pf{height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:3px;transition:width .4s;}
+.sbox2{text-align:center;padding:36px 20px;}
+.sbig{font-size:76px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ssub{color:var(--muted);font-size:14px;font-weight:700;margin-top:6px;}
+.nvb{font-size:15px;line-height:1.9;white-space:pre-wrap;color:var(--txt);}
+.nvb mark{background:rgba(245,158,11,.2);color:var(--amber);border-radius:3px;padding:0 3px;}
+.twrap{position:fixed;top:14px;left:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.tst{background:var(--c2);border:1.5px solid var(--bdr);border-radius:13px;padding:12px 16px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px;animation:sdw .3s ease;box-shadow:0 8px 30px rgba(0,0,0,.5);}
+.tst.ok{border-color:var(--emerald);}
+.tst.er{border-color:var(--rose);}
+@keyframes sdw{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.empty{text-align:center;padding:50px 20px;}
+.empty .ei{font-size:50px;margin-bottom:12px;}
+.empty h3{font-size:18px;font-weight:900;margin-bottom:6px;}
+.empty p{color:var(--muted);font-size:13px;font-weight:600;}
+.sec{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 8px;}
+.sec h2{font-size:15px;font-weight:900;}
+.sp{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ichk{display:flex;align-items:center;gap:12px;padding:13px 14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.25);border-radius:12px;margin-bottom:14px;cursor:pointer;}
+.ichk input{width:22px;height:22px;accent-color:var(--amber);cursor:pointer;flex-shrink:0;}
+.ichk span{font-size:14px;font-weight:800;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div class="pg act" id="pg-home">
+  <div class="hd">
+    <div><h1>📚 My Study Hub</h1><p id="today"></p></div>
+    <button class="btn blu sm" onclick="openNoteSheet()">＋ Note</button>
+  </div>
+  <div class="stats" id="hstats"></div>
+  <div class="sec"><h2>⚡ Quick Actions</h2></div>
+  <div class="qa-grid">
+    <button class="qa q1" onclick="openNoteSheet()"><span class="qi">📝</span>Add Note</button>
+    <button class="qa q2" onclick="goTo('ai')"><span class="qi">🤖</span>Ask AI</button>
+    <button class="qa q3" onclick="goTo('exam')"><span class="qi">📋</span>Take Exam</button>
+    <button class="qa q4" onclick="goTo('subjects')"><span class="qi">🎨</span>Subjects</button>
+  </div>
+  <div class="sec"><h2>⭐ Important Notes</h2></div>
+  <div id="himp" style="padding:0 14px"></div>
+  <div class="sec"><h2>🕐 Recent Notes</h2></div>
+  <div id="hrec" style="padding:0 14px 8px"></div>
+</div>
+
+<!-- NOTES PAGE -->
+<div class="pg" id="pg-notes">
+  <div class="hd">
+    <div><h1>📝 My Notes</h1></div>
+    <button class="btn blu sm" onclick="openNoteSheet()">＋ Add</button>
+  </div>
+  <div class="sbox"><input class="sinp" type="text" placeholder="Search your notes…" oninput="doSearch(this.value)"></div>
+  <div class="frow" id="frow"></div>
+  <div id="nlist" style="padding:0 14px"></div>
+</div>
+
+<!-- AI PAGE -->
+<div class="pg" id="pg-ai">
+  <div class="hd"><div><h1>🤖 AI Tutor</h1><p>Ask anything about your studies</p></div></div>
+  <div class="cwrap">
+    <div class="cmsgs" id="cmsgs">
+      <div class="msg ai">
+        <div class="av ai">🤖</div>
+        <div class="bub">Hello! I'm your AI Study Tutor 🎓<br><br>I can help you:<br>• Understand any concept<br>• Answer your doubts<br>• Summarize your notes<br>• Quiz you on topics<br><br>What would you like to learn today?</div>
+      </div>
+    </div>
+    <div class="cbar">
+      <textarea class="ci" id="cinp" placeholder="Type your question…" rows="1" onkeydown="chatKey(event)"></textarea>
+      <button class="sb" id="sbtn" onclick="sendAI()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIA PAGE -->
+<div class="pg" id="pg-media">
+  <div class="hd">
+    <div><h1>🖼️ Media</h1></div>
+    <button class="btn blu sm" onclick="document.getElementById('finp').click()">＋ Upload</button>
+  </div>
+  <input type="file" id="finp" style="display:none" multiple accept="image/*,video/*" onchange="uploadFiles(event)">
+  <div class="upz" onclick="document.getElementById('finp').click()">
+    <div class="ui">📁</div>
+    <p>Tap to upload <strong style="color:var(--blue)">images or videos</strong></p>
+    <p style="margin-top:4px;font-size:11px">JPG, PNG, GIF, MP4 supported</p>
+  </div>
+  <div class="sec"><h2>🔗 Add YouTube Link</h2></div>
+  <div style="padding:0 14px 14px;display:flex;gap:10px">
+    <input class="inp" id="ytinp" placeholder="Paste YouTube URL…" style="flex:1;font-size:14px">
+    <button class="btn blu" onclick="addYT()">Add</button>
+  </div>
+  <div class="sec"><h2 id="mcnt">Media Files</h2></div>
+  <div class="mgrid" id="mgrid"></div>
+</div>
+
+<!-- SUBJECTS PAGE -->
+<div class="pg" id="pg-subjects">
+  <div class="hd">
+    <div><h1>🎨 Subjects</h1></div>
+    <button class="btn blu sm" onclick="openSubjSheet()">＋ Add</button>
+  </div>
+  <div class="sgrid" id="sgrid"></div>
+</div>
+
+<!-- EXAM PAGE -->
+<div class="pg" id="pg-exam">
+  <div class="hd"><div><h1>📋 Exam</h1><p>AI-powered practice tests</p></div></div>
+  <div id="esetup" class="ew">
+    <div style="background:var(--c1);border:1.5px solid var(--bdr);border-radius:16px;padding:16px;margin-bottom:12px">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6;font-weight:700">AI creates a custom exam from your notes and any topic! 🚀</p>
+      <div class="fg"><label class="lb">📌 Topic / Subject *</label><input class="inp" id="extop" placeholder="e.g. Photosynthesis, World War II…"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        <div><label class="lb">Questions</label><select class="inp" id="exnum"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option></select></div>
+        <div><label class="lb">Difficulty</label><select class="inp" id="exdif"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
+      </div>
+      <div class="fg"><label class="lb">Question Type</label><select class="inp" id="extyp"><option value="mcq">Multiple Choice</option><option value="tf">True / False</option><option value="mixed">Mixed</option></select></div>
+      <div class="fg"><label class="lb">Extra Instructions (optional)</label><input class="inp" id="exins" placeholder="e.g. Focus on key dates…"></div>
+      <button class="btn amb ful" id="gbtn" onclick="genExam()">⚡ Generate Exam with AI</button>
+    </div>
+  </div>
+  <div id="eactive" style="display:none" class="ew">
+    <div class="pbar"><div class="pf" id="pf"></div></div>
+    <div id="eqs"></div>
+    <button class="btn blu ful" onclick="submitExam()" style="margin-bottom:10px">✓ Submit Exam</button>
+    <button class="btn gho ful" onclick="resetExam()">✕ Cancel</button>
+  </div>
+  <div id="eres" style="display:none">
+    <div class="sbox2">
+      <div class="sbig" id="snum">0%</div>
+      <div class="ssub" id="ssub"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px;padding:0 14px">
+        <button class="btn blu ful" onclick="reviewExam()">📖 Review Answers</button>
+        <button class="btn gho ful" onclick="resetExam()">🔄 New Exam</button>
+      </div>
+    </div>
+    <div id="revarea" style="display:none;padding:0 14px 20px"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+  <button class="nb act" id="nb-home" onclick="goTo('home')"><i>🏠</i>Home</button>
+  <button class="nb" id="nb-notes" onclick="goTo('notes')"><i>📝</i>Notes</button>
+  <button class="nb" id="nb-ai" onclick="goTo('ai')"><i>🤖</i>AI</button>
+  <button class="nb" id="nb-media" onclick="goTo('media')"><i>🖼️</i>Media</button>
+  <button class="nb" id="nb-exam" onclick="goTo('exam')"><i>📋</i>Exam</button>
+</nav>
+
+<!-- NOTE SHEET -->
+<div class="ov" id="note-ov" onclick="closeSheet('note')"></div>
+<div class="sh" id="note-sh">
+  <div class="shhd"></div>
+  <div class="shti" id="nshtitle">📝 New Note</div>
+  <input type="hidden" id="eid">
+  <div class="fg"><label class="lb">Title *</label><input class="inp" id="ntit" placeholder="What is this note about?"></div>
+  <div class="fg"><label class="lb">Subject</label><select class="inp" id="nsubj" style="font-size:14px"></select></div>
+  <div class="fg">
+    <label class="lb">Content *</label>
+    <textarea class="inp" id="nbody" placeholder="Write your notes here…&#10;&#10;💡 Tip: Use ==text== to highlight key points in gold!"></textarea>
+  </div>
+  <div class="fg"><label class="lb">Tags (comma separated)</label><input class="inp" id="ntags" placeholder="e.g. biology, chapter1" style="font-size:14px"></div>
+  <label class="ichk" for="nimp">
+    <input type="checkbox" id="nimp">
+    <span>⭐ Mark as Important</span>
+  </label>
+  <button class="btn blu ful" onclick="saveNote()" style="margin-bottom:10px">💾 Save Note</button>
+  <button class="btn gho ful" onclick="closeSheet('note')">Cancel</button>
+</div>
+
+<!-- SUBJECT SHEET -->
+<div class="ov" id="subj-ov" onclick="closeSheet('subj')"></div>
+<div class="sh" id="subj-sh">
+  <div class="shhd"></div>
+  <div class="shti">🎨 Add Subject</div>
+  <div class="fg"><label class="lb">Subject Name *</label><input class="inp" id="sname" placeholder="e.g. Biology, Mathematics…"></div>
+  <div class="fg">
+    <label class="lb">Choose Color</label>
+    <div class="cols" id="colopts">
+      <div class="co on" data-c="#3b82f6" style="background:#3b82f6"></div>
+      <div class="co" data-c="#8b5cf6" style="background:#8b5cf6"></div>
+      <div class="co" data-c="#f59e0b" style="background:#f59e0b"></div>
+      <div class="co" data-c="#10b981" style="background:#10b981"></div>
+      <div class="co" data-c="#f43f5e" style="background:#f43f5e"></div>
+      <div class="co" data-c="#fb923c" style="background:#fb923c"></div>
+      <div class="co" data-c="#e879f9" style="background:#e879f9"></div>
+      <div class="co" data-c="#22d3ee" style="background:#22d3ee"></div>
+    </div>
+  </div>
+  <button class="btn blu ful" onclick="saveSubj()" style="margin-bottom:10px">Add Subject</button>
+  <button class="btn gho ful" onclick="closeSheet('subj')">Cancel</button>
+</div>
+
+<!-- VIEW NOTE SHEET -->
+<div class="ov" id="view-ov" onclick="closeSheet('view')"></div>
+<div class="sh" id="view-sh">
+  <div class="shhd"></div>
+  <div id="vcont"></div>
+  <button class="btn gho ful" onclick="closeSheet('view')" style="margin-top:14px">Close</button>
+</div>
+
+<!-- VIEW MEDIA SHEET -->
+<div class="ov" id="mv-ov" onclick="closeSheet('mv')"></div>
+<div class="sh" id="mv-sh">
+  <div class="shhd"></div>
+  <div id="mvcont"></div>
+  <button class="btn gho ful" onclick="closeSheet('mv')" style="margin-top:14px">Close</button>
+</div>
+
+<!-- TOAST -->
+<div class="twrap" id="twrap"></div>
+
+<script>
+// DATA
+const D={
+  notes:JSON.parse(localStorage.getItem('shv3_n')||'[]'),
+  subjects:JSON.parse(localStorage.getItem('shv3_s')||'[{"id":"gen","name":"General","color":"#3b82f6"}]'),
+  media:JSON.parse(localStorage.getItem('shv3_m')||'[]')
+};
+let edata=null,eans={},fmode='all',sq='',scolor='#3b82f6';
+
+function save(){
+  localStorage.setItem('shv3_n',JSON.stringify(D.notes));
+  localStorage.setItem('shv3_s',JSON.stringify(D.subjects));
+  localStorage.setItem('shv3_m',JSON.stringify(D.media));
+}
+
+// NAV
+function goTo(pg){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));
+  document.getElementById('pg-'+pg).classList.add('act');
+  const n=document.getElementById('nb-'+pg);
+  if(n) n.classList.add('act');
+  window.scrollTo(0,0);
+  if(pg==='home') renderHome();
+  if(pg==='notes') renderNotes();
+  if(pg==='media') renderMedia();
+  if(pg==='subjects') renderSubjs();
+}
+
+// SHEETS
+function openSheet(id){
+  document.getElementById(id+'-ov').classList.add('on');
+  document.getElementById(id+'-sh').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(id){
+  document.getElementById(id+'-ov').classList.remove('on');
+  document.getElementById(id+'-sh').classList.remove('on');
+  document.body.style.overflow='';
+}
+
+// TOAST
+function toast(msg,t='ok'){
+  const w=document.getElementById('twrap');
+  const el=document.createElement('div');
+  el.className='tst '+t;
+  el.innerHTML=(t==='ok'?'✅':'❌')+' '+msg;
+  w.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+// HIGHLIGHT
+function hl(t){return(t||'').replace(/==(.*?)==/g,'<mark>$1</mark>');}
+
+// COLOR PICKER
+document.getElementById('colopts').addEventListener('click',e=>{
+  const c=e.target.closest('.co');
+  if(!c)return;
+  scolor=c.dataset.c;
+  document.querySelectorAll('.co').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+});
+
+// OPEN NOTE SHEET
+function openNoteSheet(id){
+  fillSubjs();
+  if(id){
+    const n=D.notes.find(x=>x.id===id);
+    if(!n)return;
+    document.getElementById('nshtitle').textContent='✏️ Edit Note';
+    document.getElementById('eid').value=id;
+    document.getElementById('ntit').value=n.title||'';
+    document.getElementById('nbody').value=n.body||'';
+    document.getElementById('ntags').value=(n.tags||[]).join(', ');
+    document.getElementById('nimp').checked=!!n.imp;
+    document.getElementById('nsubj').value=n.subj||'gen';
+  } else {
+    document.getElementById('nshtitle').textContent='📝 New Note';
+    document.getElementById('eid').value='';
+    document.getElementById('ntit').value='';
+    document.getElementById('nbody').value='';
+    document.getElementById('ntags').value='';
+    document.getElementById('nimp').checked=false;
+  }
+  openSheet('note');
+}
+
+// OPEN SUBJECT SHEET
+function openSubjSheet(){
+  scolor='#3b82f6';
+  document.getElementById('sname').value='';
+  document.querySelectorAll('.co').forEach(x=>{x.classList.remove('on');if(x.dataset.c===scolor)x.classList.add('on');});
+  openSheet('subj');
+}
+
+// FILL SUBJECT SELECT
+function fillSubjs(){
+  const s=document.getElementById('nsubj');
+  if(!s)return;
+  const v=s.value;
+  s.innerHTML=D.subjects.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');
+  if(v)s.value=v;
+}
+
+// SAVE SUBJECT
+function saveSubj(){
+  const name=document.getElementById('sname').value.trim();
+  if(!name){toast('Enter a subject name','er');return;}
+  D.subjects.push({id:'s'+Date.now(),name,color:scolor});
+  save();fillSubjs();renderSubjs();
+  closeSheet('subj');
+  toast('Subject "'+name+'" added! 🎨');
+}
+
+// RENDER SUBJECTS
+function renderSubjs(){
+  const g=document.getElementById('sgrid');
+  if(!g)return;
+  if(!D.subjects.length){g.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="ei">🎨</div><h3>No subjects yet</h3><p>Tap "+ Add" to create one</p></div>';return;}
+  g.innerHTML=D.subjects.map(s=>`
+    <div class="sc" style="border-color:${s.color};background:${s.color}18" onclick="filterSubj('${s.id}')">
+      <div class="scn">${s.name}</div>
+      <div class="scc">${D.notes.filter(n=>n.subj===s.id).length} notes</div>
+    </div>
+  `).join('');
+}
+
+function filterSubj(id){fmode=id;goTo('notes');}
+
+// SAVE NOTE
+function saveNote(){
+  const title=document.getElementById('ntit').value.trim();
+  const body=document.getElementById('nbody').value.trim();
+  if(!title){toast('Add a title!','er');return;}
+  if(!body){toast('Add some content!','er');return;}
+  const tags=document.getElementById('ntags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const subj=document.getElementById('nsubj').value||'gen';
+  const imp=document.getElementById('nimp').checked;
+  const eid=document.getElementById('eid').value;
+  const now=new Date().toISOString();
+  if(eid){
+    const n=D.notes.find(x=>x.id===eid);
+    if(n)Object.assign(n,{title,body,tags,subj,imp,upd:now});
+    toast('Note updated ✅');
+  } else {
+    D.notes.unshift({id:'n'+Date.now(),title,body,tags,subj,imp,at:now,upd:now});
+    toast('Note saved! 📝');
+  }
+  save();closeSheet('note');renderHome();
+  if(document.getElementById('pg-notes').classList.contains('act'))renderNotes();
+}
+
+// DELETE NOTE
+function delNote(id){
+  if(!confirm('Delete this note?'))return;
+  D.notes=D.notes.filter(n=>n.id!==id);
+  save();renderHome();renderNotes();
+  toast('Note deleted','er');
+}
+
+// TOGGLE IMPORTANT
+function togImp(id,e){
+  if(e)e.stopPropagation();
+  const n=D.notes.find(x=>x.id===id);
+  if(!n)return;
+  n.imp=!n.imp;save();renderHome();
+  if(document.getElementById('pg-notes').classList.contains('act'))renderNotes();
+  toast(n.imp?'⭐ Marked important!':'Removed from important');
+}
+
+// VIEW NOTE
+function viewNote(id){
+  const n=D.notes.find(x=>x.id===id);
+  if(!n)return;
+  const sub=D.subjects.find(s=>s.id===n.subj);
+  const date=new Date(n.upd||n.at).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('vcont').innerHTML=`
+    ${n.imp?'<div style="background:rgba(245,158,11,.12);border:1.5px solid var(--amber);border-radius:11px;padding:10px 13px;margin-bottom:12px;font-size:13px;color:var(--amber);font-weight:800">⭐ Important Note</div>':''}
+    ${sub?`<div style="font-size:10px;font-weight:900;color:${sub.color};text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">${sub.name}</div>`:''}
+    <div style="font-size:22px;font-weight:900;margin-bottom:5px;line-height:1.3">${n.title}</div>
+    <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:16px">${date}</div>
+    <div class="nvb">${hl(n.body)}</div>
+    ${(n.tags||[]).length?`<div style="margin-top:12px">${n.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn blu" style="flex:1" onclick="closeSheet('view');openNoteSheet('${n.id}')">✏️ Edit</button>
+      <button class="btn ros" style="flex:1" onclick="closeSheet('view');delNote('${n.id}')">🗑️ Delete</button>
+    </div>
+  `;
+  openSheet('view');
+}
+
+// NOTE CARD HTML
+function noteCard(n){
+  const sub=D.subjects.find(s=>s.id===n.subj);
+  const prev=hl((n.body||'').substring(0,160)+((n.body||'').length>160?'…':''));
+  const date=new Date(n.upd||n.at).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return `<div class="nc${n.imp?' imp':''}" onclick="viewNote('${n.id}')">
+    ${n.imp?'<div class="ipi">⭐ IMPORTANT</div>':''}
+    ${sub?`<div class="ncsu" style="color:${sub.color}">${sub.name}</div>`:''}
+    <div class="ncti">${n.title}</div>
+    <div class="ncbo">${prev}</div>
+    ${(n.tags||[]).length?`<div style="margin-top:7px">${n.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+    <div class="ncfo" onclick="event.stopPropagation()">
+      <span class="ncda">${date}</span>
+      <div class="ncac">
+        <button class="ib" onclick="togImp('${n.id}',event)">${n.imp?'⭐':'☆'}</button>
+        <button class="ib" onclick="openNoteSheet('${n.id}')">✏️</button>
+        <button class="ib" onclick="event.stopPropagation();delNote('${n.id}')">🗑️</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// SEARCH
+function doSearch(v){sq=v.toLowerCase();renderNotes();}
+
+// RENDER NOTES
+function renderNotes(){
+  const el=document.getElementById('nlist');
+  if(!el)return;
+  let ns=[...D.notes];
+  if(fmode==='imp')ns=ns.filter(n=>n.imp);
+  else if(fmode!=='all')ns=ns.filter(n=>n.subj===fmode);
+  if(sq)ns=ns.filter(n=>(n.title||'').toLowerCase().includes(sq)||(n.body||'').toLowerCase().includes(sq));
+  el.innerHTML=ns.length?ns.map(noteCard).join(''):`<div class="empty"><div class="ei">📭</div><h3>No notes found</h3><p>Tap "+ Add" to create a note</p></div>`;
+  const fr=document.getElementById('frow');
+  if(fr){
+    fr.innerHTML=
+      `<button class="fp${fmode==='all'?' on':''}" onclick="setF('all',this)">All (${D.notes.length})</button>`+
+      `<button class="fp${fmode==='imp'?' on':''}" onclick="setF('imp',this)">⭐ Imp (${D.notes.filter(n=>n.imp).length})</button>`+
+      D.subjects.map(s=>`<button class="fp${fmode===s.id?' on':''}" onclick="setF('${s.id}',this)">${s.name}</button>`).join('');
+  }
+}
+
+function setF(f,el){
+  fmode=f;
+  document.querySelectorAll('.fp').forEach(x=>x.classList.remove('on'));
+  if(el)el.classList.add('on');
+  renderNotes();
+}
+
+// HOME
+function renderHome(){
+  const d=new Date();
+  const td=document.getElementById('today');
+  if(td)td.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const hs=document.getElementById('hstats');
+  if(hs)hs.innerHTML=`
+    <div class="stat"><div class="stn" style="color:var(--blue)">${D.notes.length}</div><div class="stl">Total Notes</div></div>
+    <div class="stat"><div class="stn" style="color:var(--amber)">${D.notes.filter(n=>n.imp).length}</div><div class="stl">Important</div></div>
+    <div class="stat"><div class="stn" style="color:var(--violet)">${D.subjects.length}</div><div class="stl">Subjects</div></div>
+    <div class="stat"><div class="stn" style="color:var(--emerald)">${D.media.length}</div><div class="stl">Media</div></div>
+  `;
+  const hi=document.getElementById('himp');
+  const impN=D.notes.filter(n=>n.imp).slice(0,4);
+  if(hi)hi.innerHTML=impN.length?impN.map(noteCard).join(''):'<p style="color:var(--muted);font-size:13px;font-weight:700;padding-bottom:8px">No important notes yet. Tap ☆ on any note to mark it ⭐</p>';
+  const hr=document.getElementById('hrec');
+  const recN=D.notes.slice(0,4);
+  if(hr)hr.innerHTML=recN.length?recN.map(noteCard).join(''):`<div class="empty"><div class="ei">✍️</div><h3>No notes yet!</h3><p>Tap "Add Note" to start studying</p></div>`;
+}
+
+// MEDIA
+function uploadFiles(e){
+  const files=Array.from(e.target.files);
+  files.forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{
+      D.media.unshift({id:'m'+Date.now()+Math.random(),name:f.name,type:f.type,src:ev.target.result,at:new Date().toISOString()});
+      save();renderMedia();toast('📎 '+f.name+' uploaded!');
+    };
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+
+function addYT(){
+  const url=document.getElementById('ytinp').value.trim();
+  if(!url){toast('Paste a YouTube URL first','er');return;}
+  const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
+  if(!m){toast('Not a valid YouTube URL','er');return;}
+  D.media.unshift({id:'m'+Date.now(),name:'YouTube: '+url.substring(0,35),type:'youtube',src:url,ytId:m[1],at:new Date().toISOString()});
+  save();renderMedia();
+  document.getElementById('ytinp').value='';
+  toast('YouTube video added! 🎬');
+}
+
+function delMedia(id){
+  D.media=D.media.filter(m=>m.id!==id);
+  save();renderMedia();toast('Removed','er');
+}
+
+function prevMedia(id){
+  const m=D.media.find(x=>x.id===id);
+  if(!m)return;
+  let c='';
+  if(m.type&&m.type.startsWith('image'))c=`<img src="${m.src}" style="width:100%;border-radius:12px;display:block">`;
+  else if(m.type==='youtube')c=`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/${m.ytId}?autoplay=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px" allowfullscreen allow="autoplay"></iframe></div>`;
+  else c=`<video src="${m.src}" controls style="width:100%;border-radius:12px;display:block"></video>`;
+  document.getElementById('mvcont').innerHTML=`<div style="font-size:15px;font-weight:900;margin-bottom:12px">${m.name}</div>${c}<button class="btn ros ful" onclick="closeSheet('mv');delMedia('${m.id}')" style="margin-top:12px">🗑️ Delete</button>`;
+  openSheet('mv');
+}
+
+function renderMedia(){
+  const g=document.getElementById('mgrid');
+  const cnt=document.getElementById('mcnt');
+  if(cnt)cnt.textContent='Media Files ('+D.media.length+')';
+  if(!g)return;
+  if(!D.media.length){g.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="ei">🖼️</div><h3>No media yet</h3><p>Upload images & videos above</p></div>';return;}
+  g.innerHTML=D.media.map(m=>{
+    const th=m.type&&m.type.startsWith('image')
+      ?`<img src="${m.src}" class="mth" loading="lazy">`
+      :m.type==='youtube'
+        ?`<div class="mph" style="padding:0;overflow:hidden"><img src="https://img.youtube.com/vi/${m.ytId}/mqdefault.jpg" style="width:100%;height:100%;object-fit:cover"></div>`
+        :`<div class="mph">🎬</div>`;
+    const lb=m.type&&m.type.startsWith('image')?'📷 Image':m.type==='youtube'?'▶️ YouTube':'🎬 Video';
+    return `<div class="mcard"><div onclick="prevMedia('${m.id}')" style="cursor:pointer">${th}</div><div class="minf"><div class="mnm">${m.name}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><div class="mty">${lb}</div><button class="ib" onclick="delMedia('${m.id}')" style="font-size:14px">🗑️</button></div></div></div>`;
+  }).join('');
+}
+
+// AI CHAT
+async function sendAI(){
+  const inp=document.getElementById('cinp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  addBub(msg,'me');inp.value='';
+  const btn=document.getElementById('sbtn');
+  btn.disabled=true;btn.innerHTML='<div class="sp"></div>';
+  const tid='t'+Date.now();
+  document.getElementById('cmsgs').insertAdjacentHTML('beforeend',
+    `<div class="msg ai" id="${tid}"><div class="av ai">🤖</div><div class="bub"><span class="td"></span><span class="td"></span><span class="td"></span></div></div>`);
+  scrollC();
+  const ctx=D.notes.length?'Student notes:\n\n'+D.notes.slice(0,12).map(n=>'### '+n.title+'\n'+n.body).join('\n\n---\n\n'):'';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`You are a friendly AI Study Tutor. Help students understand concepts clearly with simple language and real examples. Use emojis occasionally. Format answers with line breaks for mobile readability.\n\n${ctx}`,messages:[{role:'user',content:msg}]})});
+    const data=await res.json();
+    document.getElementById(tid)?.remove();
+    addBub(data.content?.[0]?.text||'Sorry, try again.','ai');
+  }catch(e){document.getElementById(tid)?.remove();addBub('Connection error. Check your internet.','ai');}
+  btn.disabled=false;btn.innerHTML='➤';
+}
+
+function addBub(txt,who){
+  const fmt=txt.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  document.getElementById('cmsgs').insertAdjacentHTML('beforeend',
+    `<div class="msg ${who}"><div class="av ${who}">${who==='ai'?'🤖':'👤'}</div><div class="bub">${fmt}</div></div>`);
+  scrollC();
+}
+function scrollC(){const m=document.getElementById('cmsgs');if(m)m.scrollTop=m.scrollHeight;}
+function chatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI();}}
+
+// EXAM
+async function genExam(){
+  const topic=document.getElementById('extop').value.trim();
+  if(!topic){toast('Enter a topic first!','er');return;}
+  const num=document.getElementById('exnum').value;
+  const dif=document.getElementById('exdif').value;
+  const typ=document.getElementById('extyp').value;
+  const ins=document.getElementById('exins').value;
+  const btn=document.getElementById('gbtn');
+  btn.disabled=true;btn.innerHTML='<div class="sp"></div> Generating…';
+  const ti=typ==='mcq'?'multiple choice only (4 options)':typ==='tf'?'True/False only':'mix of MCQ and True/False';
+  const ctx=D.notes.filter(n=>((n.title||'')+(n.body||'')).toLowerCase().includes(topic.toLowerCase())).slice(0,5).map(n=>n.title+': '+n.body).join('\n\n');
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`Generate exactly ${num} ${dif} ${ti} questions about: "${topic}".\n${ins?'Instructions: '+ins:''}\n${ctx?'Reference notes:\n'+ctx:''}\n\nReturn ONLY raw JSON, no markdown, no backticks:\n{"questions":[{"q":"question","options":["A","B","C","D"],"answer":0,"explanation":"reason"}]}\nRules: MCQ=4 options answer 0-3, TF options=["True","False"] answer 0 or 1.`}]})});
+    const data=await res.json();
+    const raw=(data.content?.[0]?.text||'').replace(/```json|```/g,'').trim();
+    edata=JSON.parse(raw).questions;
+    eans={};showExam();
+  }catch(e){console.error(e);toast('Failed to generate. Try again.','er');}
+  btn.disabled=false;btn.innerHTML='⚡ Generate Exam with AI';
+}
+
+function showExam(){
+  document.getElementById('esetup').style.display='none';
+  document.getElementById('eactive').style.display='block';
+  document.getElementById('eres').style.display='none';
+  document.getElementById('pf').style.width='0%';
+  document.getElementById('eqs').innerHTML=edata.map((q,i)=>`
+    <div class="qc">
+      <div class="qn">Question ${i+1} of ${edata.length}</div>
+      <div class="qt">${q.q}</div>
+      <div class="opts" id="op${i}">
+        ${q.options.map((o,j)=>`<button class="op" onclick="pick(${i},${j})">${String.fromCharCode(65+j)}) ${o}</button>`).join('')}
+      </div>
+    </div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function pick(qi,oi){
+  eans[qi]=oi;
+  document.querySelectorAll('#op'+qi+' .op').forEach((b,i)=>b.classList.toggle('sel',i===oi));
+  document.getElementById('pf').style.width=(Object.keys(eans).length/edata.length*100)+'%';
+}
+
+function submitExam(){
+  if(Object.keys(eans).length<edata.length&&!confirm('You haven\'t answered all questions. Submit anyway?'))return;
+  let ok=0;
+  edata.forEach((q,i)=>{if(eans[i]===q.answer)ok++;});
+  const pct=Math.round(ok/edata.length*100);
+  document.getElementById('eactive').style.display='none';
+  document.getElementById('eres').style.display='block';
+  document.getElementById('snum').textContent=pct+'%';
+  const em=pct>=80?'🎉 Excellent!':pct>=60?'👍 Good job!':pct>=40?'📚 Keep studying!':'💪 Don\'t give up!';
+  document.getElementById('ssub').textContent=ok+' / '+edata.length+' correct  •  '+em;
+  document.getElementById('revarea').style.display='none';
+  window.scrollTo(0,0);
+}
+
+function reviewExam(){
+  const el=document.getElementById('revarea');
+  el.style.display='block';
+  el.innerHTML=edata.map((q,i)=>{
+    const ua=eans[i],ca=q.answer;
+    return `<div class="qc">
+      <div class="qn">${ua===ca?'✅':'❌'} Q${i+1}</div>
+      <div class="qt">${q.q}</div>
+      <div class="opts">
+        ${q.options.map((o,j)=>`<button class="op ${j===ca?'ok':j===ua&&j!==ca?'bad':''}" disabled>${String.fromCharCode(65+j)}) ${o}${j===ca?' ✓':j===ua&&j!==ca?' ✗':''}</button>`).join('')}
+      </div>
+      ${q.explanation?`<div style="margin-top:10px;padding:10px 12px;background:rgba(59,130,246,.08);border-radius:10px;font-size:13px;color:var(--muted);font-weight:600">💡 ${q.explanation}</div>`:''}
+    </div>`;
+  }).join('');
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+function resetExam(){
+  edata=null;eans={};
+  document.getElementById('esetup').style.display='block';
+  document.getElementById('eactive').style.display='none';
+  document.getElementById('eres').style.display='none';
+}
+
+// INIT
+fillSubjs();
+renderHome();
+renderSubjs();
+</script>
+</body>
+</html>
